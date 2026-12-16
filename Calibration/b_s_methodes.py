@@ -44,9 +44,28 @@ class Newton(b_s_Method):
                 return x
             derivative = df(x)
             if abs(derivative) < 1e-14:
-                raise ValueError("Derivative too close to zero or initial point too small")
+                raise ValueError("Derivative too close to zero")
             x = x - f_x / derivative
         raise ValueError("Newton didn't converge")
+
+    def solve_vectorized(self, f, df, x0, error):
+        x = np.array(x0, dtype=float, copy=True)
+        for i in range(100):
+            f_x = f(x)
+            if not np.all(np.isfinite(f_x)):
+                raise ValueError("Non-finite residuals")
+            non_converge = np.abs(f_x) >= error
+            if not np.any(non_converge):
+                return x
+            derivative = df(x)
+            if np.any(~np.isfinite(derivative[non_converge])):
+                raise ValueError("Non-finite derivative")
+            if np.any(np.abs(derivative[non_converge]) < 1e-14):
+                raise ValueError("Derivative too close to zero")
+            x[non_converge] -= f_x[non_converge] / derivative[non_converge]
+        raise ValueError("Vectorized Newton didn't converge")
+
+
 
 class Dichotomie(b_s_Method):
     def __init__(self):
