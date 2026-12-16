@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# PyCharm
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# React / Vite
+node_modules/
+dist/
+.vite/
+
+# Tests
+.pytest_cache/
+
+# Environment variables
+.env.*
+!.env.example
+
+# Logs
+*.log
+# Web application - local only
+/backend/
+/frontend/
+/launch
